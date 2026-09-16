@@ -47,3 +47,4 @@ target_link_libraries(start-menu PRIVATE
 ecm_finalize_qml_module(start-menu DESTINATION ${KDE_INSTALL_QMLDIR})
 
 plasma_install_package(package org.dekart.start)
+install(FILES LICENSE DESTINATION ${KDE_INSTALL_DATADIR}/plasma/plasmoids/org.dekart.start)
