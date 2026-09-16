@@ -32,20 +32,17 @@ PlasmoidItem {
 
         ColumnLayout {
             anchors.fill: parent
+            spacing: 0
 
             ListView {
                 id: listView
 
-                anchors {
-                    top:   parent.top
-                    left:  parent.left
-                    bottom: sessionRow.top
-                    right: parent.right
+                Layout.fillWidth:  true
+                Layout.fillHeight: true
+                Layout.topMargin:   8
+                Layout.leftMargin:  8
+                Layout.rightMargin: 8
 
-                    topMargin:   8
-                    leftMargin:  8
-                    rightMargin: 8
-                }
                 model: backend.applicationList
                 clip: true
 
@@ -79,10 +76,9 @@ PlasmoidItem {
             }
 
             Pane {
-                id: sessionRow
-                anchors.left: parent.left
-                anchors.bottom: parent.bottom
-                anchors.right: parent.right
+                Layout.alignment: Qt.AlignBottom
+                Layout.fillWidth: true
+                Layout.topMargin: 0
 
                 background: Rectangle {
                     radius: Kirigami.Units.cornerRadius
@@ -96,19 +92,19 @@ PlasmoidItem {
                         ProfileIcon {
                             width:  40
                             height: 40
-                            anchors.verticalCenter: parent.verticalCenter
+                            Layout.alignment: Qt.AlignVCenter
                             source: backend.userProfilePicture
                         }
 
                         Kirigami.Heading {
-                            anchors.verticalCenter: parent.verticalCenter
+                            Layout.alignment: Qt.AlignVCenter
                             text: backend.userName
                             elide: Text.ElideRight
                         }
                     }
 
                     RowLayout {
-                        anchors.right: parent.right
+                        Layout.alignment: Qt.AlignRight
 
                         IconButton {
                             width:  40

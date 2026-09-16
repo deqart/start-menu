@@ -22,6 +22,6 @@ Item {
         anchors.fill: iconItem
         hoverEnabled: true
 
-       onClicked: root.clicked()
+        onClicked: root.clicked()
     }
 }
