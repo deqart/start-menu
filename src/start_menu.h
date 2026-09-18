@@ -6,6 +6,9 @@
 #include <QVariantList>
 #include <QtQml>
 
+namespace StartMenu
+{
+
 class Backend : public QObject
 {
     Q_OBJECT
@@ -44,5 +47,7 @@ private:
         QStringLiteral("/usr/share/applications")
     };
 };
+
+}
 
 #endif /* START_MENU_H */

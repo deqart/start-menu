@@ -24,6 +24,9 @@ QString themePreferredIcon(QString light, QString dark)
     return light;
 }
 
+namespace StartMenu
+{
+
 Backend::Backend(QObject *parent) : QObject(parent)
 {
     connect(new Plasma::Theme(this), &Plasma::Theme::themeChanged, this, [this]() {
@@ -175,4 +178,6 @@ void Backend::lockScreen()
         QDBusMessage::createMethodCall("org.freedesktop.ScreenSaver", "/ScreenSaver", "org.freedesktop.ScreenSaver", "Lock"),
         QDBus::NoBlock
     );
+}
+
 }
