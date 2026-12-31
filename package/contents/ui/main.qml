@@ -43,6 +43,15 @@ PlasmoidItem {
                 Layout.leftMargin:  8
                 Layout.rightMargin: 8
 
+                Connections {
+                    target: root
+                    onExpandedChanged: {
+                        if (root.expanded) {
+                            listView.positionViewAtBeginning()
+                        }
+                    }
+                }
+
                 model: backend.applicationList
                 clip: true
 
